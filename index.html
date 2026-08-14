@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ai là Triệu Phú - Kiến thức lái xe</title>
+<style>
+:root{
+  --bg:#03070d; --bg2:#071522; --panel:#0b1621; --panel2:#0d1f2e;
+  --red:#ff2b2b; --red2:#a90000; --blue:#18a7ff; --white:#f8fbff;
+  --muted:#8fa7ba; --gold:#ffd45a; --green:#23d160;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; font-family:Inter,Arial,sans-serif; color:var(--white);
+  background:
+    radial-gradient(circle at 50% -10%, rgba(0,122,255,.20), transparent 35%),
+    radial-gradient(circle at 15% 20%, rgba(255,0,0,.10), transparent 25%),
+    linear-gradient(145deg,#020409,#06111c 55%,#02070d);
+}
+body:before{
+  content:""; position:fixed; inset:0; pointer-events:none;
+  background:linear-gradient(90deg,transparent 49.8%,rgba(24,167,255,.07) 50%,transparent 50.2%);
+}
+.game{max-width:1450px;margin:auto;padding:18px}
+.header{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:15px;
+  padding:12px 18px;border:1px solid rgba(24,167,255,.25);border-radius:18px;
+  background:rgba(3,11,18,.86);box-shadow:0 0 32px rgba(0,92,160,.15)
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:900;
+  background:radial-gradient(circle,#182b3e 30%,#05080d 65%);
+  border:2px solid var(--red); box-shadow:0 0 20px rgba(255,43,43,.55),inset 0 0 14px rgba(24,167,255,.35)
+}
+.title{font-weight:900;letter-spacing:.8px;font-size:clamp(18px,2vw,28px)}
+.subtitle{color:var(--muted);font-size:13px;margin-top:3px}
+.current-money{color:var(--gold);font-size:clamp(17px,2vw,25px);font-weight:900;text-shadow:0 0 12px rgba(255,212,90,.28)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:16px}
+.main{min-width:0}
+.lifelines{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:15px
+}
+.life{
+  min-height:72px;border-radius:18px;border:1px solid rgba(24,167,255,.45);cursor:pointer;
+  background:linear-gradient(180deg,#0c2233,#071019);color:white;font-weight:900;font-size:16px;
+  box-shadow:inset 0 0 18px rgba(24,167,255,.08),0 0 0 rgba(255,43,43,0);
+  transition:.18s
+}
+.life:hover:not(:disabled){
+  transform:translateY(-2px);border-color:var(--red);
+  box-shadow:0 0 22px rgba(255,43,43,.25),inset 0 0 18px rgba(255,43,43,.08)
+}
+.life:disabled{opacity:.28;filter:grayscale(1);cursor:not-allowed;text-decoration:line-through}
+.question{
+  position:relative;padding:26px 28px;margin-bottom:15px;border-radius:24px;
+  background:linear-gradient(135deg,#07131e,#0c1f2e);
+  border:2px solid rgba(255,43,43,.75);
+  box-shadow:0 0 30px rgba(255,43,43,.18),inset 0 0 25px rgba(24,167,255,.06)
+}
+.question:before{
+  content:"CÂU HỎI";position:absolute;top:-12px;left:22px;padding:4px 12px;border-radius:999px;
+  background:#0a1017;border:1px solid var(--red);color:var(--red);font-size:12px;font-weight:900;letter-spacing:1px
+}
+.meta{display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-weight:800;margin-bottom:12px}
+.prize{color:var(--gold)}
+.qtext{font-size:clamp(21px,2.4vw,34px);line-height:1.36;font-weight:900;text-align:center}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.answer{
+  position:relative;display:flex;gap:14px;align-items:center;min-height:88px;padding:15px 18px;
+  border:1px solid rgba(24,167,255,.55);border-radius:18px;cursor:pointer;text-align:left;
+  background:linear-gradient(180deg,#0b1c29,#07121b);color:white;font-size:clamp(15px,1.45vw,20px);font-weight:750;
+  box-shadow:inset 0 0 20px rgba(24,167,255,.05);transition:.16s
+}
+.answer:hover:not(:disabled){border-color:#6fc8ff;background:#0c2537;transform:translateY(-1px)}
+.answer.selected{
+  border:2px solid var(--red);background:linear-gradient(180deg,#351114,#160a0d);
+  box-shadow:0 0 26px rgba(255,43,43,.33),inset 0 0 25px rgba(255,43,43,.08)
+}
+.answer.correct{border:2px solid var(--green);background:#092016;box-shadow:0 0 28px rgba(35,209,96,.3)}
+.answer.wrong{border:2px solid var(--red);background:#29090b;box-shadow:0 0 28px rgba(255,43,43,.3)}
+.answer.removed{visibility:hidden}
+.letter{
+  width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:0 0 40px;
+  border:1px solid rgba(24,167,255,.75);color:#7ecbff;background:#05101a;font-weight:1000
+}
+.selected .letter{border-color:var(--red);color:#fff;background:#7d0505}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.btn{border-radius:13px;padding:12px 18px;font-weight:900;font-size:15px;cursor:pointer}
+.primary{
+  border:1px solid var(--red);background:linear-gradient(180deg,#d91616,#840606);color:white;
+  box-shadow:0 0 18px rgba(255,43,43,.24)
+}
+.primary:disabled{opacity:.35;cursor:not-allowed}
+.secondary{border:1px solid #24465f;background:#071522;color:#cfeeff}
+.status{
+  margin-top:12px;padding:13px 15px;border-radius:14px;border-left:4px solid var(--blue);
+  background:#07131d;color:#c9d9e5;min-height:50px
+}
+.ladder{
+  padding:12px;border-radius:18px;background:rgba(5,13,21,.88);
+  border:1px solid rgba(24,167,255,.30);box-shadow:inset 0 0 20px rgba(24,167,255,.04)
+}
+.ladder-title{text-align:center;font-weight:900;color:#83d1ff;margin-bottom:8px}
+.step{
+  display:flex;justify-content:space-between;gap:10px;padding:7px 9px;border-radius:9px;
+  color:#8ca3b4;font-size:13px;margin:2px 0
+}
+.step.current{
+  color:white;background:linear-gradient(90deg,#93080b,#331013);font-weight:1000;
+  box-shadow:0 0 15px rgba(255,43,43,.2)
+}
+.step.done{color:#e9f5ff}
+.step.safe{border:1px solid rgba(255,212,90,.35);color:var(--gold)}
+.overlay{
+  position:fixed;inset:0;background:rgba(0,5,10,.88);display:none;align-items:center;justify-content:center;
+  padding:20px;z-index:50;backdrop-filter:blur(7px)
+}
+.overlay.show{display:flex}
+.modal{
+  width:min(620px,100%);border-radius:24px;padding:24px;
+  background:linear-gradient(150deg,#081723,#04090e);border:1px solid rgba(255,43,43,.6);
+  box-shadow:0 0 50px rgba(255,43,43,.18)
+}
+.modal h2{margin-top:0;color:#fff}
+.aud-row{display:grid;grid-template-columns:30px 1fr 50px;align-items:center;gap:10px;margin:11px 0}
+.track{height:15px;border-radius:99px;background:#112635;overflow:hidden}
+.bar{height:100%;background:linear-gradient(90deg,#176aa0,#ff2b2b);border-radius:99px}
+.callout{padding:17px;border-radius:15px;background:#0c1f2d;border-left:4px solid var(--red);line-height:1.6}
+.final{text-align:center}.big{font-size:42px;color:var(--gold);font-weight:1000;margin:10px 0}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}.ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+  .ladder-title{grid-column:1/-1}.answers{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .game{padding:10px}.header{align-items:flex-start}.current-money{font-size:16px}
+  .lifelines{grid-template-columns:1fr}.qtext{font-size:21px}.question{padding:24px 16px}
+  .ladder{grid-template-columns:repeat(2,1fr)}.answer{min-height:75px}
+}
+</style>
+</head>
+<body>
+<div class="game">
+  <div class="header">
+    <div class="brand">
+      <div class="logo">₫</div>
+      <div><div class="title">AI LÀ TRIỆU PHÚ • KIẾN THỨC LÁI XE</div><div class="subtitle">15 câu hỏi khó • 3 quyền trợ giúp • Giải thưởng tối đa 150.000.000 ₫</div></div>
+    </div>
+    <div id="moneyNow" class="current-money">0 ₫</div>
+  </div>
+
+  <div class="layout">
+    <main class="main">
+      <div class="lifelines">
+        <button id="fifty" class="life">◐ 50 : 50</button>
+        <button id="audience" class="life">▥ HỎI KHÁN GIẢ</button>
+        <button id="phone" class="life">☎ GỌI NGƯỜI THÂN</button>
+      </div>
+
+      <section class="question">
+        <div class="meta"><span id="qnum"></span><span id="prize" class="prize"></span></div>
+        <div id="qtext" class="qtext"></div>
+      </section>
+
+      <div id="answers" class="answers"></div>
+
+      <div class="controls">
+        <button id="lock" class="btn primary" disabled>CHỐT ĐÁP ÁN</button>
+        <button id="stop" class="btn secondary">DỪNG CUỘC CHƠI</button>
+        <button id="restart" class="btn secondary">CHƠI LẠI</button>
+      </div>
+      <div id="status" class="status"></div>
+    </main>
+
+    <aside class="ladder">
+      <div class="ladder-title">THANG TIỀN THƯỞNG</div>
+      <div id="ladder"></div>
+    </aside>
+  </div>
+</div>
+
+<div id="helpOverlay" class="overlay"><div class="modal"><div id="helpContent"></div><button id="closeHelp" class="btn primary">QUAY LẠI CÂU HỎI</button></div></div>
+<div id="endOverlay" class="overlay"><div class="modal final"><div id="endContent"></div><button id="playAgain" class="btn primary">CHƠI LẠI TỪ ĐẦU</button></div></div>
+
+<script>
+const questions=[
+{q:'Khi xe đang chạy nhanh trên đường ướt và xảy ra hiện tượng hiện tượng “trượt nước”, cách xử lý phù hợp nhất là gì?',a:['Đạp phanh mạnh ngay lập tức','Đánh lái nhanh sang bên có độ bám tốt hơn','Nhả dần chân ga, giữ vô lăng ổn định và tránh phanh gấp','Tăng ga để bánh xe xuyên qua lớp nước'],c:2},
+{q:'Khi vào cua ở tốc độ cao, hành động nào dễ làm xe mất ổn định nhất?',a:['Giảm tốc trước khi vào cua','Giữ ga ổn định trong cua','Phanh gấp đồng thời đánh lái mạnh giữa cua','Quan sát về phía điểm thoát cua'],c:2},
+{q:'Khi xe dẫn động cầu trước bị hiện tượng thiếu lái trong cua, biểu hiện đặc trưng là gì?',a:['Đuôi xe văng ra ngoài cua','Xe quay vòng gấp hơn góc đánh lái','Xe có xu hướng lao rộng ra ngoài cua dù đã đánh lái','Hai bánh sau bị khóa hoàn toàn'],c:2},
+{q:'Khi xuống một đoạn đèo dài, phương pháp kiểm soát tốc độ an toàn nhất là:',a:['Về số N để xe trôi tự do','Chỉ sử dụng phanh chân liên tục','Chọn số thấp phù hợp, tận dụng phanh động cơ và kết hợp phanh chân khi cần','Tắt động cơ để giảm tiêu hao nhiên liệu'],c:2},
+{q:'Khi hệ thống chống bó cứng phanh hoạt động trong tình huống phanh khẩn cấp, người lái cảm thấy bàn đạp phanh rung. Cách xử lý đúng là:',a:['Nhả phanh ngay','Đạp – nhả phanh liên tục','Tiếp tục giữ lực phanh mạnh và điều khiển hướng xe','Kéo phanh tay hỗ trợ'],c:2},
+{q:'Khi lốp sau mất độ bám khiến đuôi xe bắt đầu văng sang phải, phản ứng đánh lái ban đầu phù hợp nhất thường là:',a:['Đánh lái sang trái thật nhanh','Đánh lái sang phải để điều chỉnh theo hướng trượt của đuôi xe','Giữ vô lăng cố định','Đánh hết lái sang trái và đạp phanh'],c:1},
+{q:'Trong điều kiện bình thường, yếu tố nào làm quãng đường phanh tăng lên mạnh nhất?',a:['Tăng tốc độ xe','Bật điều hòa','Tăng vòng tua động cơ','Giảm âm lượng hệ thống giải trí'],c:0},
+{q:'Trước khi vượt một xe tải lớn trên đường có gió ngang mạnh, người lái cần đặc biệt lưu ý điều gì?',a:['Xe sẽ luôn bị hút vào xe tải','Luồng gió tác động lên xe có thể thay đổi đột ngột khi đi vào và ra khỏi vùng chắn gió của xe tải','Hệ thống chống bó cứng phanh sẽ tự động điều chỉnh hướng xe','Cần giảm áp suất lốp trước khi vượt'],c:1},
+{q:'Khi phát hiện phía trước có một quả bóng bất ngờ lăn từ vỉa hè xuống đường, người lái nên suy luận điều gì?',a:['Chỉ cần tránh quả bóng','Có khả năng trẻ em hoặc người khác sẽ chạy theo quả bóng ra đường','Có thể tăng tốc vượt nhanh qua khu vực','Bấm còi là đủ để loại bỏ nguy cơ'],c:1},
+{q:'Trên xe số tự động, khi xuống dốc dài và cần tăng khả năng hãm bằng động cơ, người lái nên:',a:['Chuyển sang N','Chọn chế độ/số thấp hơn như L, 2, 3 hoặc chế độ số tay tùy thiết kế xe','Giữ D và rà phanh liên tục','Tắt hệ thống cân bằng điện tử'],c:1},
+{q:'Vì sao không nên bám quá sát phía sau một xe tải lớn?',a:['Vì xe tải luôn chạy chậm','Vì làm tăng mức tiêu hao nhiên liệu của xe tải','Vì hạn chế tầm nhìn phía trước và làm giảm thời gian phản ứng khi có tình huống nguy hiểm','Vì hệ thống chống bó cứng phanh sẽ không hoạt động'],c:2},
+{q:'Khi lái xe ban đêm và bị đèn pha của xe đối diện gây chói, cách xử lý an toàn nhất là:',a:['Nhìn trực tiếp vào đèn xe đối diện để xác định vị trí xe','Nhắm mắt trong vài giây','Giảm tốc và chuyển điểm nhìn về phía mép đường/làn đường bên phải để duy trì định hướng','Bật đèn pha chiếu xa để đáp trả'],c:2},
+{q:'Hệ thống cân bằng điện tử chủ yếu hỗ trợ người lái bằng cách nào?',a:['Tự động tăng công suất động cơ khi xe trượt','Điều chỉnh lực phanh riêng biệt trên từng bánh và có thể can thiệp mô-men động cơ để giúp ổn định hướng chuyển động','Khóa cứng cả bốn bánh xe','Thay người lái điều khiển vô lăng hoàn toàn'],c:1},
+{q:'Khi một bánh xe bên phải bất ngờ rơi khỏi mép mặt đường xuống phần lề thấp hơn, cách xử lý tốt nhất là:',a:['Đánh lái thật mạnh sang trái để đưa xe trở lại ngay','Phanh gấp rồi đánh lái lên đường','Giảm tốc có kiểm soát, giữ xe ổn định rồi đưa xe trở lại mặt đường với góc nhỏ khi điều kiện cho phép','Tăng ga mạnh để bánh xe bật trở lại mặt đường'],c:2},
+{q:'Khi đang chạy trên cao tốc, xe phía trước bất ngờ phanh gấp. Người lái đã giữ khoảng cách an toàn nhưng phía sau cũng có xe bám khá sát. Hành động nào tối ưu nhất?',a:['Chỉ tập trung phanh mạnh nhất có thể, không quan tâm phía sau','Chuyển làn ngay mà không cần quan sát','Phanh có kiểm soát để tránh xe trước, đồng thời quan sát không gian thoát hiểm và tình trạng giao thông xung quanh','Tăng tốc vượt xe trước'],c:2}
+];
+const prizes=[1000000,2000000,3000000,5000000,7000000,10000000,15000000,20000000,30000000,40000000,50000000,65000000,80000000,100000000,150000000];
+const letters=['A','B','C','D'];
+let idx=0,selected=null,locked=false,winnings=0;
+const used={fifty:false,audience:false,phone:false};
+const $=id=>document.getElementById(id);
+const fmt=n=>new Intl.NumberFormat('vi-VN').format(n)+' ₫';
+
+function renderLadder(){
+  $('ladder').innerHTML=prizes.map((p,i)=>`<div class="step ${i===idx?'current':''} ${i<idx?'done':''} ${[0,4,9,14].includes(i)?'safe':''}"><span>${i+1}</span><span>${new Intl.NumberFormat('vi-VN').format(p)}</span></div>`).reverse().join('');
+}
+function renderQuestion(){
+  selected=null;locked=false;
+  $('qnum').textContent=`CÂU ${idx+1} / 15`;
+  $('prize').textContent=fmt(prizes[idx]);
+  $('qtext').textContent=questions[idx].q;
+  $('answers').innerHTML='';
+  questions[idx].a.forEach((t,i)=>{
+    const b=document.createElement('button'); b.className='answer'; b.dataset.i=i;
+    b.innerHTML=`<span class="letter">${letters[i]}</span><span>${t}</span>`;
+    b.onclick=()=>selectAnswer(i); $('answers').appendChild(b);
+  });
+  $('lock').disabled=true;
+  $('moneyNow').textContent=winnings?`ĐANG CÓ: ${fmt(winnings)}`:'ĐANG CÓ: 0 ₫';
+  $('status').textContent='Chọn một phương án hoặc sử dụng quyền trợ giúp trước khi chốt.';
+  updateLifelines(); renderLadder();
+}
+function selectAnswer(i){
+  if(locked)return; selected=i;
+  document.querySelectorAll('.answer').forEach(b=>b.classList.toggle('selected',+b.dataset.i===i));
+  $('lock').disabled=false; $('status').textContent=`Đã chọn ${letters[i]}. Nhấn “CHỐT ĐÁP ÁN” để xác nhận.`;
+}
+function lockAnswer(){
+  if(selected===null||locked)return; locked=true; $('lock').disabled=true;
+  document.querySelectorAll('.answer').forEach(b=>b.disabled=true);
+  const c=questions[idx].c, chosen=document.querySelector(`.answer[data-i="${selected}"]`), right=document.querySelector(`.answer[data-i="${c}"]`);
+  right.classList.add('correct');
+  if(selected===c){
+    winnings=prizes[idx]; $('moneyNow').textContent=`ĐANG CÓ: ${fmt(winnings)}`;
+    $('status').textContent=`CHÍNH XÁC! Bạn đã vượt qua câu ${idx+1}.`;
+    setTimeout(()=>idx===14?finish(true):(idx++,renderQuestion()),1200);
+  }else{
+    chosen.classList.add('wrong'); $('status').textContent=`SAI. Đáp án đúng là ${letters[c]}.`;
+    setTimeout(()=>finish(false),1400);
+  }
+}
+function guaranteed(){ if(idx>=10)return prizes[9]; if(idx>=5)return prizes[4]; return 0; }
+function finish(won=false,stopped=false){
+  const amount=stopped?winnings:(won?prizes[14]:guaranteed());
+  $('endContent').innerHTML=`<h2>${won?'🏆 CHÚC MỪNG – BẠN LÀ TRIỆU PHÚ!':stopped?'BẠN ĐÃ DỪNG CUỘC CHƠI':'CUỘC CHƠI KẾT THÚC'}</h2><div class="big">${fmt(amount)}</div><p>${won?'Bạn đã chinh phục toàn bộ 15 câu hỏi.':stopped?'Bạn bảo toàn số tiền hiện có.':'Bạn nhận mức thưởng theo mốc bảo toàn đã vượt qua.'}</p>`;
+  $('endOverlay').classList.add('show');
+}
+function updateLifelines(){
+  $('fifty').disabled=used.fifty||locked; $('audience').disabled=used.audience||locked; $('phone').disabled=used.phone||locked;
+}
+function useFifty(){
+  if(used.fifty||locked)return; used.fifty=true; const c=questions[idx].c;
+  const wrong=[0,1,2,3].filter(i=>i!==c).sort(()=>Math.random()-.5);
+  wrong.slice(0,2).forEach(i=>document.querySelector(`.answer[data-i="${i}"]`).classList.add('removed'));
+  $('status').textContent='50:50: Đã loại 2 phương án sai.'; updateLifelines();
+}
+function useAudience(){
+  if(used.audience||locked)return; used.audience=true; const c=questions[idx].c;
+  let cp=Math.floor(48+Math.random()*31), remain=100-cp, vals=[0,0,0,0], o=[0,1,2,3].filter(i=>i!==c);
+  vals[c]=cp; let x=Math.floor(remain*(.25+Math.random()*.35)), y=Math.floor((remain-x)*(.35+Math.random()*.35)), z=remain-x-y;
+  [vals[o[0]],vals[o[1]],vals[o[2]]]=[x,y,z].sort(()=>Math.random()-.5);
+  $('helpContent').innerHTML=`<h2>▥ HỎI Ý KIẾN KHÁN GIẢ</h2>${vals.map((v,i)=>`<div class="aud-row"><b>${letters[i]}</b><div class="track"><div class="bar" style="width:${v}%"></div></div><b>${v}%</b></div>`).join('')}<p style="color:#8fa7ba">Kết quả bình chọn tại trường quay.</p>`;
+  $('helpOverlay').classList.add('show'); updateLifelines();
+}
+function usePhone(){
+  if(used.phone||locked)return; used.phone=true; const c=questions[idx].c, cf=Math.floor(72+Math.random()*24);
+  const phrases=[`Mình nghiêng khá mạnh về phương án ${letters[c]}.`,`Theo kinh nghiệm của mình, mình sẽ chọn ${letters[c]}.`,`Nếu phải chốt ngay, mình chọn ${letters[c]}.`];
+  $('helpContent').innerHTML=`<h2>☎ GỌI ĐIỆN CHO NGƯỜI THÂN</h2><div class="callout">“${phrases[Math.floor(Math.random()*phrases.length)]} Mình tự tin khoảng <b>${cf}%</b>.”</div>`;
+  $('helpOverlay').classList.add('show'); updateLifelines();
+}
+function reset(){
+  idx=0;selected=null;locked=false;winnings=0;used.fifty=used.audience=used.phone=false;
+  $('endOverlay').classList.remove('show');$('helpOverlay').classList.remove('show');renderQuestion();
+}
+$('lock').onclick=lockAnswer;$('stop').onclick=()=>finish(false,true);$('restart').onclick=reset;
+$('fifty').onclick=useFifty;$('audience').onclick=useAudience;$('phone').onclick=usePhone;
+$('closeHelp').onclick=()=>$('helpOverlay').classList.remove('show');$('playAgain').onclick=reset;
+renderQuestion();
+</script>
+</body></html>
